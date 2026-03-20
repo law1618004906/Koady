@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koady - User Profile</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Koady Profile</h1>
+            <p class="subtitle">Manage your personal information</p>
+        </header>
+
+        <div class="profile-card">
+            <!-- Profile Picture Section -->
+            <div class="profile-picture-section">
+                <div class="profile-picture-wrapper">
+                    <img id="profilePicture" src="https://via.placeholder.com/150" alt="Profile Picture">
+                    <div class="profile-picture-overlay" id="pictureOverlay">
+                        <span>Change Photo</span>
+                    </div>
+                </div>
+                <input type="file" id="pictureInput" accept="image/*" style="display: none;">
+            </div>
+
+            <!-- Profile Information Section -->
+            <div class="profile-info">
+                <div class="view-mode" id="viewMode">
+                    <div class="info-row">
+                        <label>Full Name:</label>
+                        <span id="displayName">John Doe</span>
+                    </div>
+                    <div class="info-row">
+                        <label>Email:</label>
+                        <span id="displayEmail">john.doe@example.com</span>
+                    </div>
+                    <div class="info-row">
+                        <label>Phone:</label>
+                        <span id="displayPhone">+1 (555) 123-4567</span>
+                    </div>
+                    <div class="info-row">
+                        <label>Location:</label>
+                        <span id="displayLocation">San Francisco, CA</span>
+                    </div>
+                    <div class="info-row">
+                        <label>Bio:</label>
+                        <span id="displayBio">Software developer passionate about creating intuitive user experiences.</span>
+                    </div>
+                    <div class="info-row">
+                        <label>Website:</label>
+                        <span id="displayWebsite">https://johndoe.dev</span>
+                    </div>
+                    <button class="btn btn-primary" id="editBtn">Edit Profile</button>
+                </div>
+
+                <form class="edit-mode" id="editMode" style="display: none;">
+                    <div class="form-group">
+                        <label for="inputName">Full Name *</label>
+                        <input type="text" id="inputName" required>
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputEmail">Email *</label>
+                        <input type="email" id="inputEmail" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputPhone">Phone</label>
+                        <input type="tel" id="inputPhone">
+                        <span class="error-message" id="phoneError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputLocation">Location</label>
+                        <input type="text" id="inputLocation">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputBio">Bio</label>
+                        <textarea id="inputBio" rows="4"></textarea>
+                        <span class="char-count" id="bioCount">0/500</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputWebsite">Website</label>
+                        <input type="url" id="inputWebsite">
+                        <span class="error-message" id="websiteError"></span>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="success-message" id="successMessage" style="display: none;">
+            ✓ Profile updated successfully!
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
